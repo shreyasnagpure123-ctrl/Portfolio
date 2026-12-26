@@ -14,13 +14,14 @@
 <script src="script.js" defer></script>
 </head>
 <body>
+<canvas id="ambient-sphere" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <div class="shell nav">
 <a href="#home" class="brand" aria-label="Shreyas Nagpure home"><span class="mark">sn<span>.</span></span><span class="brand-text">SHREYAS NAGPURE</span></a>
 <button class="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><span></span><span></span></button>
-<nav id="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a></nav>
-<a class="nav-cta" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+<nav id="navlinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
+<button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-text">Light mode</span></button>
 </div>
 </header>
 <main id="main">
@@ -47,11 +48,6 @@
 </div>
 <div class="hero-foot"><span>BASED IN INDIA</span><span>CODE · DATA · ENGINEERING</span><a href="#about">SCROLL TO EXPLORE ↓</a></div>
 </section>
-<section id="about" class="light">
-<div class="shell section about">
-<div><p class="eyebrow">About me</p><h2>Curious by nature.<br>Engineer in progress.</h2></div>
-<div class="about-copy"><p>I'm a Computer Engineering student building a foundation in programming, data structures and machine learning. I enjoy connecting what I learn in class with practical problems, from efficient parcel allocation to intelligent agricultural market decisions.</p><p>My current goal is to grow into an ML engineer, build useful software, and gain hands-on experience through projects and internships.</p><div class="mini-tags"><span>Problem solving</span><span>Applied ML</span><span>Software development</span></div></div>
-</div></section>
 <section id="projects" class="shell section projects">
 <div class="section-head"><div><p class="eyebrow">Selected projects</p><h2>From ideas to<br>working concepts.</h2></div><p>A collection of academic projects and prototypes that reflect how I approach real-world problems.</p></div>
 <div class="project-grid">
@@ -69,13 +65,18 @@
 </article>
 </div>
 </section>
+<section id="about" class="light">
+<div class="shell section about">
+<div><p class="eyebrow">About me</p><h2>Curious by nature.<br>Engineer in progress.</h2></div>
+<div class="about-copy"><p>I'm a Computer Engineering student building a foundation in programming, data structures and machine learning. I enjoy connecting what I learn in class with practical problems, from efficient parcel allocation to intelligent agricultural market decisions.</p><p>My current goal is to grow into an ML engineer, build useful software, and gain hands-on experience through projects and internships.</p><div class="mini-tags"><span>Problem solving</span><span>Applied ML</span><span>Software development</span></div></div>
+</div></section>
 <section id="skills" class="light">
 <div class="shell section">
 <div class="section-head"><div><p class="eyebrow">My toolkit</p><h2>Always learning.</h2></div><p>Skills I am developing through coursework, self-study and projects.</p></div>
 <div class="skill-grid"><article><h3>Programming</h3><ul><li>C++</li><li>Python</li><li>Object-oriented programming</li><li>Data structures &amp; algorithms</li></ul></article><article><h3>Machine Learning</h3><ul><li>NumPy &amp; scikit-learn</li><li>Data preprocessing</li><li>Linear regression</li><li>Feature selection</li></ul></article><article><h3>Engineering tools</h3><ul><li>Git &amp; GitHub</li><li>VS Code</li><li>ESP32 &amp; IoT</li><li>Linux fundamentals</li></ul></article></div>
 </div></section>
-<section id="journey" class="shell section journey">
-<div><p class="eyebrow">My journey</p><h2>Learning by doing.</h2><p>Building technical depth, one project at a time.</p></div>
+<section id="education" class="shell section journey">
+<div><p class="eyebrow">Education &amp; journey</p><h2>Learning by doing.</h2><p>Building technical depth, one project at a time.</p></div>
 <div class="timeline"><article><span class="timeline-dot"></span><div><small>EDUCATION</small><h3>B.Tech · Computer Engineering</h3><p>Second-year student, studying core computing and engineering concepts.</p></div></article><article><span class="timeline-dot"></span><div><small>CURRENT FOCUS</small><h3>Machine Learning Engineering</h3><p>Learning Python, data preprocessing, supervised learning and model evaluation.</p></div></article><article><span class="timeline-dot"></span><div><small>NEXT GOAL</small><h3>ML / Software Internship</h3><p>Applying my skills to practical projects and developing a stronger technical portfolio.</p></div></article></div>
 </section>
 </main>
