@@ -1,0 +1,17 @@
+/* Decorative, non-interactive layers; no changes to original layout. */
+#feature-space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+main.wrap{position:relative;z-index:1}
+#hex-cursor-dot,#hex-cursor-brackets{position:fixed;top:0;left:0;z-index:1000;pointer-events:none;opacity:0;will-change:transform,opacity;color:var(--accent)}
+#hex-cursor-dot{width:4px;height:4px;border-radius:50%;background:currentColor}
+#hex-cursor-brackets{width:28px;height:24px}
+#hex-cursor-brackets i{position:absolute;display:block;top:0;width:11px;height:24px;background:currentColor}
+#hex-cursor-brackets i:first-child{left:0;clip-path:polygon(100% 0,58% 0,0 50%,58% 100%,100% 100%,100% 94%,64% 94%,8% 50%,64% 6%,100% 6%)}
+#hex-cursor-brackets i:last-child{right:0;clip-path:polygon(0 0,42% 0,100% 50%,42% 100%,0 100%,0 94%,36% 94%,92% 50%,36% 6%,0 6%)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.hex-pointer-active,html.hex-pointer-active *{cursor:none!important}
+ #hex-cursor-dot,#hex-cursor-brackets{transition:opacity .14s ease}
+}
+@media (prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){
+ #hex-cursor-dot,#hex-cursor-brackets{display:none!important}
+}
+@media print{#feature-space,#hex-cursor-dot,#hex-cursor-brackets{display:none!important}}
