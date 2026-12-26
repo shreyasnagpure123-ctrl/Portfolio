@@ -7,12 +7,14 @@
   const brackets = document.getElementById('hex-cursor-brackets');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  const sections = [document.querySelector('.hero'), ...['projects','about','skills'].map(id=>document.getElementById(id))];
+  const sectionIds = ['home','projects','about','skills','education'];
+  const sections = sectionIds.map(id=>document.getElementById(id));
+  const navLinks = [...document.querySelectorAll('.navlinks a')];
   const groups = [
-    {angle:0,lat:.22,dark:[145,133,167],light:[102,93,117]},
-    {angle:Math.PI/2,lat:-.17,dark:[174,159,110],light:[125,111,75]},
-    {angle:Math.PI,lat:.11,dark:[112,155,133],light:[78,108,93]},
-    {angle:Math.PI*1.5,lat:-.09,dark:[112,139,164],light:[78,97,115]}
+    {angle:0,lat:.22,dark:[174,159,110],light:[125,111,75]},
+    {angle:Math.PI/2,lat:-.17,dark:[112,155,133],light:[78,108,93]},
+    {angle:Math.PI,lat:.11,dark:[112,139,164],light:[78,97,115]},
+    {angle:Math.PI*1.5,lat:-.09,dark:[175,126,106],light:[123,87,74]}
   ];
   let seed=84;
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};
@@ -48,9 +50,10 @@
   }
   function transition(i,t){
     active=i;
-    const goal=-groups[i].angle;
+    const goal=i===0?cam.angle:-groups[i-1].angle;
     const delta=((goal-cam.angle+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
     const end={angle:cam.angle+delta,zoom:i===0?7.1:6.6};
+    navLinks.forEach(a=>{const chosen=a.hash==='#'+sectionIds[i];a.classList.toggle('active',chosen);if(chosen)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
     if(reduced.matches){cam=end;flight=null;return;}
     flight={from:{...cam},end,start:t,duration:1550};
   }
@@ -62,6 +65,10 @@
       // Rotation and modest breathing zoom use the same continuous envelope.
       cam.zoom=lerp(flight.from.zoom,flight.end.zoom,e)+.34*Math.sin(Math.PI*u)**2;
       if(u>=1){cam={...flight.end};flight=null;}
+    }else if(active===0&&!reduced.matches){
+      // At Home, the entire sphere slowly orbits; there is no Home cluster.
+      cam.angle=(cam.angle+dt*.000046)%(2*Math.PI);
+      cam.zoom=7.1+.055*Math.sin(t*.00056);
     }
     const lag=1-Math.exp(-dt/180);
     orbit.x=lerp(orbit.x,mouse.x,lag);orbit.y=lerp(orbit.y,mouse.y,lag);
@@ -103,7 +110,7 @@
       const p=q.p;p.lit=lerp(p.lit,highlighted.get(p)||0,highlighted.has(p)?rise:fall);
       if(q.x<-5||q.x>w+5||q.y<-5||q.y>h+5)continue;
       const depthLight=.42+.58*Math.max(0,Math.min(1,(q.z+1.5)/3));
-      const base=p.base*depthLight*(p.k===active?1.04:.91)*(light?.43:.49);
+      const base=p.base*depthLight*(active===0?1:p.k===active-1?1.12:.88)*(light?.43:.49);
       const alpha=Math.min(.68,base+p.lit*.39);
       const r=Math.min(2.9,Math.max(.65,p.size*6.8/q.depth))+p.lit*.18;
       const rgb=light?groups[p.k].light:groups[p.k].dark;
@@ -165,7 +172,7 @@
   document.addEventListener('selectionchange',()=>{const selection=window.getSelection();if(selection&&!selection.isCollapsed)setCursorVisible(false);});
   root.addEventListener('keydown',e=>{if(e.key==='Tab')setCursorVisible(false);});
   new MutationObserver(()=>requestFrame()).observe(root,{attributes:true,attributeFilter:['data-theme']});
-  reduced.addEventListener('change',()=>{resetPointer();if(reduced.matches){flight=null;cam.angle=-groups[active].angle;cam.zoom=active===0?7.1:6.6;orbit.x=orbit.y=0;points.forEach(p=>p.lit=0);}requestFrame();});
+  reduced.addEventListener('change',()=>{resetPointer();if(reduced.matches){flight=null;if(active>0)cam.angle=-groups[active-1].angle;cam.zoom=active===0?7.1:6.6;orbit.x=orbit.y=0;points.forEach(p=>p.lit=0);}requestFrame();});
   fine.addEventListener('change',resetPointer);
   resize();requestFrame();
 })();
