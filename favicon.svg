@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="SN monogram">
+  <rect width="96" height="96" rx="19" fill="#0b0e13"/>
+  <g fill="none" stroke="#91e4b7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M41 31H28Q18 31 18 40Q18 48 28 48H33Q43 48 43 57Q43 65 33 65H18"/>
+    <path d="M54 65V31L77 65V31"/>
+  </g>
+</svg>
